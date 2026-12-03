@@ -33,8 +33,58 @@ class starter {
         // Notice: for the colors, you must concatenate "BRIGHT_" or "BG_" to the input parameter to get the bright or background versions of the colors.
 
         // Feel free to comment out the test code above when you start your assignment
-
+       
+        
         if(diff == 1){
+             
+        int count = 1;
+            while(true){
+            System.out.println("------------------------------------");
+            
+            String []color =new String[count];
+            for(int i=0; i<color.length;i++){
+            color[i] = getColorWord();
+            }
+            for(int i = 0; i<color.length;i++){
+            Colors.println(color[i]);
+            }
+            
+            System.out.println("------------------------------------");
+            System.out.println("Memorize the phrase above!");
+            delay(5);
+            for(int i =1; i<30; i++){
+                System.out.println();
+            }
+            System.out.println("enter the words that you saw");
+            String[] guesses = new String[count];
+            for (int i = 0; i < count; i++) {
+            guesses[i] = sc.nextLine();
+            }
+            
+            
+            boolean lost = false;
+        for (int i = 0; i < count; i++) {
+            if (guesses[i].equalsIgnoreCase(color[i])==false) {
+                lost = true;
+            }
+        }
+
+        if (lost) {
+            System.out.println("You got it wrong! The correct words were:");
+            printArray(color);
+            break;
+        }
+         else {
+            System.out.println("You got it! Onto the next level!");
+            count++;
+        }
+            
+            
+            
+            }
+        }
+        
+            
             /*
                 Difficulty level 1:
                     The user will receive a series of colors as words (ex. "Red", "Blue", "Green", etc.)
@@ -58,8 +108,77 @@ class starter {
             */
 
 
-        }
+        
         else if(diff == 2){
+              
+       
+             
+        int count = 1;
+            while(true){
+            System.out.println("------------------------------------");
+            
+            String []color =new String[count];
+            String []textColor = new String[count];
+            for(int i=0; i<color.length;i++){
+            color[i] = getColorWord();
+            textColor[i]=getColorWord();
+            }
+            
+            for (int i = 0; i < color.length; i++) {
+            Colors.println(color[i], textColor[i]);
+            }
+            
+            System.out.println("------------------------------------");
+            System.out.println("Memorize the phrase above");
+            delay(5);
+            for(int i =1; i<30; i++){
+                System.out.println();
+            }
+            int mode  = (int)(Math.random()*2);
+            if(mode==0){
+                System.out.println("Type the words you saw");
+            }
+            else{
+                System.out.println("Type the color of the words you saw.");
+
+            }
+            String[] guesses = new String[count];
+            for (int i = 0; i < count; i++) {
+            guesses[i] = sc.nextLine();
+            }
+            
+            
+            boolean lost = false;
+        for (int i = 0; i < count; i++) {
+            if(mode==0){
+            if (guesses[i].equalsIgnoreCase(color[i])==false) {
+                lost = true;
+            }
+            }
+            else{
+                 if (guesses[i].equalsIgnoreCase(textColor[i])==false) {
+                lost = true;
+
+            }
+        }
+        }
+
+        if (lost) {
+            System.out.println("You got it wrong! The correct words were:");
+            printArray(color);
+            break;
+        }
+         else {
+            System.out.println("You got it! Onto the next level!");
+            count++;
+        }
+            
+            
+            
+            
+        }
+        }
+        
             /*
                 Difficulty level 2:
                     This should act the same as difficulty level 1 with the following changes:
@@ -70,8 +189,88 @@ class starter {
             */
 
 
-        }
+        
+
         else if(diff == 3){
+                 
+       
+             
+        int count = 1;
+            while(true){
+            System.out.println("------------------------------------");
+            
+            String []color =new String[count];
+            String []textColor = new String[count];
+            String []backgroundColor = new String[count];
+            for(int i=0; i<color.length;i++){
+            color[i] = getColorWord();
+            textColor[i]=getColorWord();
+            backgroundColor[i]=getColorWord();
+
+            }
+            
+            for (int i = 0; i < color.length; i++) {
+            Colors.println(color[i], textColor[i], backgroundColor[i]);
+            }
+            
+            System.out.println("------------------------------------");
+            System.out.println("Memorize the phrase above");
+            delay(5);
+            for(int i =1; i<30; i++){
+                System.out.println();
+            }
+            int mode  = (int)(Math.random()*3);
+            if(mode==0){
+                System.out.println("Type the words you saw");
+            }
+            else if(mode==1){
+                System.out.println("Type the color of the background you saw");
+            }
+            else{
+                System.out.println("Type the color of the words you saw.");
+
+            }
+            String[] guesses = new String[count];
+            for (int i = 0; i < count; i++) {
+            guesses[i] = sc.nextLine();
+            }
+            
+            
+            boolean lost = false;
+        for (int i = 0; i < count; i++) {
+            if(mode==0){
+            if (guesses[i].equalsIgnoreCase(color[i])==false) {
+                lost = true;
+            }
+            }
+            else if(mode==1){
+                if(guesses[i].equalsIgnoreCase(color[i])==false){
+                    lost = true;
+                }
+            }
+            else{
+                 if (guesses[i].equalsIgnoreCase(textColor[i])==false) {
+                lost = true;
+
+            }
+        }
+        }
+
+        if (lost) {
+            System.out.println("You got it wrong! The correct words were:");
+            printArray(color);
+            break;
+        }
+         else {
+            System.out.println("You got it! Onto the next level!");
+            count++;
+        }
+            
+            
+            
+            
+        }
+        
             /*
                 Difficulty level 3:
                     This should act the same as difficulty level 2 with the following changes:
@@ -87,6 +286,7 @@ class starter {
             System.out.println("Wrong number, try again.");
         }
     }
+    
 
     // This method should take in a String array as a parameter and print out each element in the array.
     public static void printArray(String[] arr){
@@ -123,4 +323,5 @@ class starter {
 			}
         }
     }
+
 }
